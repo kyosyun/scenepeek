@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+  html,body{margin:0;padding:0;}
+  body{width:1240px;height:620px;background:#282828;overflow:hidden;
+       font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;color:#c8c8c8;}
+  .editor{width:1240px;height:620px;display:flex;box-sizing:border-box;}
+  /* ---- Hierarchy panel ---- */
+  .hier{width:470px;background:#383838;border-right:2px solid #202020;display:flex;flex-direction:column;}
+  .tabbar{height:22px;background:#2d2d2d;display:flex;align-items:flex-end;padding-left:6px;}
+  .tab{background:#383838;border:1px solid #202020;border-bottom:none;border-radius:3px 3px 0 0;
+       padding:3px 14px 4px;font-size:12px;color:#d2d2d2;}
+  .toolbar{height:26px;background:#3c3c3c;border-bottom:1px solid #232323;display:flex;align-items:center;
+           padding:0 6px;gap:6px;}
+  .create{background:#4c4c4c;border:1px solid #2a2a2a;border-radius:3px;padding:2px 8px;color:#dcdcdc;font-size:12px;}
+  .search{flex:1;background:#2a2a2a;border:1px solid #202020;border-radius:10px;height:16px;line-height:16px;
+          padding:0 10px;color:#7a7a7a;font-size:11px;}
+  .rows{flex:1;padding-top:2px;overflow:hidden;}
+  .row{display:flex;align-items:center;height:19px;padding:0 8px 0 0;position:relative;}
+  .row.sel{background:#2c5d87;}
+  .row.sel .name{color:#ffffff;}
+  .arrow{width:14px;color:#9a9a9a;font-size:9px;text-align:center;flex:none;}
+  .ico{width:16px;height:16px;flex:none;margin-right:5px;display:inline-block;vertical-align:middle;}
+  .name{white-space:nowrap;color:#cdcdcd;}
+  .row.dim .name{color:#7d7d7d;}
+  .tag{color:#7f7f7f;font-size:10.5px;margin-left:8px;}
+  .toggle{position:absolute;right:8px;width:13px;height:13px;border:1px solid #6a6a6a;background:#404040;
+          border-radius:2px;display:flex;align-items:center;justify-content:center;color:#cfe6ff;font-size:11px;font-weight:700;}
+  .toggle.off{color:#404040;}
+  .i0{padding-left:6px;} .i1{padding-left:22px;} .i2{padding-left:38px;} .i3{padding-left:54px;}
+  /* ---- Scene view ---- */
+  .scene{flex:1;position:relative;overflow:hidden;
+         background:linear-gradient(#46586b 0%,#5c6f82 46%,#586170 46%,#3d434e 100%);}
+  .scene .grid{position:absolute;left:0;right:0;bottom:0;height:54%;
+       background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 46px),
+                        repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 30px);}
+  .scenebar{position:absolute;top:0;left:0;right:0;height:24px;background:rgba(44,44,44,.92);
+            border-bottom:1px solid #202020;display:flex;align-items:center;padding:0 8px;gap:8px;color:#c4c4c4;font-size:11px;}
+  .obj{position:absolute;text-align:center;}
+  .obj .label{font-size:10px;color:#e6e6e6;text-shadow:0 1px 2px rgba(0,0,0,.6);margin-top:2px;}
+  .obj.selbox{outline:2px solid #ff8f1f;outline-offset:3px;border-radius:2px;}
+</style></head>
+<body><div class="editor">
+
+  <!-- HIERARCHY -->
+  <div class="hier">
+    <div class="tabbar"><span class="tab">⬛ Hierarchy</span></div>
+    <div class="toolbar"><span class="create">+ ▾</span><span class="search">🔍  </span></div>
+    <div class="rows">
+      <div class="row"><span class="arrow">▼</span><span class="ico">⬡</span><span class="name i0">SampleScene</span></div>
+
+      <div class="row"><span class="arrow i1">▼</span><span class="ico">📁</span><span class="name">Environment</span></div>
+        <div class="row"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><rect x="1" y="9" width="14" height="5" rx="1" fill="#7d8a5c"/><rect x="1" y="9" width="14" height="2" fill="#93a06d"/></svg>
+          <span class="name">Ground</span><span class="tag">Mesh</span><span class="toggle">✓</span></div>
+        <div class="row"><span class="arrow i2">▼</span><span class="ico">📁</span><span class="name">Trees</span></div>
+          <div class="row"><span class="arrow"></span>
+            <svg class="ico i3" viewBox="0 0 16 16"><rect x="7" y="9" width="2" height="5" fill="#7a5230"/><ellipse cx="8" cy="6" rx="6" ry="5" fill="#3f8f4e"/></svg>
+            <span class="name">Tree_01</span><span class="tag">Prefab</span><span class="toggle">✓</span></div>
+          <div class="row"><span class="arrow"></span>
+            <svg class="ico i3" viewBox="0 0 16 16"><rect x="7" y="9" width="2" height="5" fill="#7a5230"/><ellipse cx="8" cy="6" rx="6" ry="5" fill="#3f8f4e"/></svg>
+            <span class="name">Tree_02</span><span class="tag">Prefab</span><span class="toggle">✓</span></div>
+
+      <div class="row"><span class="arrow i1">▼</span><span class="ico">📁</span><span class="name">Characters</span></div>
+        <div class="row sel"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3" fill="#f0c39a"/><rect x="4" y="7" width="8" height="6" rx="2" fill="#3d7fd0"/><rect x="6" y="13" width="1.6" height="3" fill="#2b2b2b"/><rect x="8.4" y="13" width="1.6" height="3" fill="#2b2b2b"/></svg>
+          <span class="name">Player</span><span class="tag" style="color:#cfe0ff;">Sprite</span><span class="toggle">✓</span></div>
+        <div class="row"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><path d="M2 13 Q2 5 8 5 Q14 5 14 13 Z" fill="#5bbf5b"/><circle cx="6" cy="10" r="1.1" fill="#123"/><circle cx="10" cy="10" r="1.1" fill="#123"/></svg>
+          <span class="name">Slime</span><span class="tag">Sprite</span><span class="toggle">✓</span></div>
+        <div class="row"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#f2c14e" stroke="#b8860b"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#b8860b" stroke-width="1"/></svg>
+          <span class="name">Coin</span><span class="tag">Sprite</span><span class="toggle">✓</span></div>
+
+      <div class="row"><span class="arrow i1">▼</span><span class="ico">📁</span><span class="name">Props</span></div>
+        <div class="row"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="10" fill="#a9814f"/><rect x="2" y="4" width="12" height="10" fill="none" stroke="#6d4c26"/><path d="M2 4 L14 14 M14 4 L2 14" stroke="#6d4c26" stroke-width="1"/></svg>
+          <span class="name">Crate</span><span class="tag">Prefab</span><span class="toggle">✓</span></div>
+        <div class="row"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><path d="M8 2 L14 5 L8 8 L2 5 Z" fill="#c7c7c7"/><path d="M2 5 L8 8 L8 14 L2 11 Z" fill="#8f8f8f"/><path d="M14 5 L8 8 L8 14 L14 11 Z" fill="#a9a9a9"/></svg>
+          <span class="name">Barrel</span><span class="tag">Mesh</span><span class="toggle">✓</span></div>
+        <div class="row dim"><span class="arrow"></span>
+          <svg class="ico i2" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="url(#g)"/><defs><radialGradient id="g" cx="35%" cy="32%"><stop offset="0%" stop-color="#e6e6e6"/><stop offset="100%" stop-color="#7c7c7c"/></radialGradient></defs></svg>
+          <span class="name">Rock (hidden)</span><span class="tag">Mesh</span><span class="toggle off">✓</span></div>
+
+      <div class="row"><span class="arrow i1">▶</span><span class="ico">📁</span><span class="name">UI</span></div>
+      <div class="row"><span class="arrow"></span><span class="ico i1">🎥</span><span class="name">Main Camera</span><span class="toggle">✓</span></div>
+      <div class="row"><span class="arrow"></span><span class="ico i1">💡</span><span class="name">Directional Light</span><span class="toggle">✓</span></div>
+    </div>
+  </div>
+
+  <!-- SCENE VIEW -->
+  <div class="scene">
+    <div class="grid"></div>
+    <div class="scenebar"><span>◈ Scene</span><span style="color:#8a8a8a;">Shaded ▾</span><span style="color:#8a8a8a;">2D</span><span style="margin-left:auto;color:#8a8a8a;">Gizmos ▾</span></div>
+
+    <div class="obj selbox" style="left:250px;top:250px;">
+      <svg width="70" height="86" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3" fill="#f0c39a"/><rect x="4" y="7" width="8" height="6" rx="2" fill="#3d7fd0"/><rect x="6" y="13" width="1.6" height="3" fill="#2b2b2b"/><rect x="8.4" y="13" width="1.6" height="3" fill="#2b2b2b"/></svg>
+      <div class="label">Player</div></div>
+
+    <div class="obj" style="left:430px;top:300px;">
+      <svg width="58" height="58" viewBox="0 0 16 16"><path d="M2 13 Q2 5 8 5 Q14 5 14 13 Z" fill="#5bbf5b"/><circle cx="6" cy="10" r="1.1" fill="#123"/><circle cx="10" cy="10" r="1.1" fill="#123"/></svg>
+      <div class="label">Slime</div></div>
+
+    <div class="obj" style="left:560px;top:250px;">
+      <svg width="46" height="46" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#f2c14e" stroke="#b8860b"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#b8860b" stroke-width="1"/></svg>
+      <div class="label">Coin</div></div>
+
+    <div class="obj" style="left:150px;top:190px;">
+      <svg width="80" height="80" viewBox="0 0 16 16"><rect x="7" y="9" width="2" height="5" fill="#7a5230"/><ellipse cx="8" cy="6" rx="6" ry="5" fill="#3f8f4e"/></svg>
+      <div class="label">Tree_01</div></div>
+
+    <div class="obj" style="left:610px;top:150px;">
+      <svg width="62" height="62" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="10" fill="#a9814f"/><rect x="2" y="4" width="12" height="10" fill="none" stroke="#6d4c26"/><path d="M2 4 L14 14 M14 4 L2 14" stroke="#6d4c26" stroke-width="1"/></svg>
+      <div class="label">Crate</div></div>
+  </div>
+
+</div></body></html>

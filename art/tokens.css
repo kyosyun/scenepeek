@@ -1,0 +1,115 @@
+/* ============================================================================
+   Unity Asset Store art — shared design tokens (dark tech theme + one accent)
+   Load this first, then set --accent* to the product's ONE brand hue.
+   Every number is tuned from the cover-research recipe + adversarial critique.
+   ============================================================================ */
+
+:root {
+  /* surfaces */
+  --bg:        #121417;   /* near-black canvas               */
+  --surface-1: #1B1E23;   /* icon field / panels             */
+  --surface-2: #24282F;   /* titlebars, badges               */
+  --stroke:    #3A3F47;   /* 1px panel borders               */
+
+  /* ink */
+  --ink-100:   #F4F6F8;   /* headlines / wordmark            */
+  --ink-300:   #AEB6C0;   /* taglines / subtext              */
+  --ink-500:   #6B7481;   /* captions / publisher            */
+
+  /* accent — OVERRIDE these three per product. Prefer a hue that is NOT the
+     stock SaaS coral/violet/cyan if your category page is full of them. */
+  --accent:      #FF5C48;
+  --accent-soft: #FF8A79;
+  --accent-deep: #C43A2C;
+  --accent-glow: rgba(255,92,72,.30);
+
+  /* type scale (cover-canvas reference; scale down per slot) */
+  --fw-black: 900; --fw-bold: 800; --fw-med: 500;
+
+  /* spacing */
+  --s1:12px; --s2:24px; --s3:48px; --s4:96px; --s5:160px;
+
+  /* shadows */
+  --shadow-window: 0 40px 80px -20px rgba(0,0,0,.65),
+                   0 8px 24px rgba(0,0,0,.4);
+  --shadow-pill:   0 6px 18px rgba(0,0,0,.35);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); }
+
+.canvas {
+  position: relative; overflow: hidden; color: var(--ink-100);
+  font-family: "Inter", "Manrope", "Segoe UI", "Yu Gothic UI", system-ui, sans-serif;
+  background: var(--bg);
+}
+
+/* ---- CRITIQUE FIX #2/#3: escape the dark-glow SaaS look by DEFAULT ----
+   An accent rim-light along the left edge gives the thumbnail contrast against
+   the store's light-gray grid UI, and stops the cover reading as a muddy hole.
+   The radial glow is kept subtle and small so it does not become "generic". */
+.bg-motif {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(46% 38% at 30% 30%, var(--accent-glow), transparent 68%),
+    linear-gradient(180deg, #171A1F 0%, var(--bg) 62%);
+}
+.bg-rim {   /* saturated accent bleed on the leading edge = edge contrast */
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 7%);
+  opacity: .55;
+}
+.bg-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: .05;
+  background-image:
+    linear-gradient(var(--stroke) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stroke) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.layer { position: relative; z-index: 2; height: 100%; }
+
+/* ---- wordmark ---- */
+/* CRITIQUE FIX #1: size is WIDTH-FIT driven, not a height floor. Author sets an
+   explicit font-size per name so the wordmark fills 80-90% of the safe width;
+   long names go two lines or mixed-case. Never force an unachievable cap-height. */
+.wordmark {
+  font-weight: var(--fw-black); line-height: .92; letter-spacing: -.01em;
+  color: var(--ink-100);
+}
+.wordmark .accent { color: var(--accent); }
+
+.tagline {
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+/* ---- editor window frame ---- */
+.window {
+  border: 1px solid var(--stroke); border-radius: 10px;
+  background: var(--surface-1); box-shadow: var(--shadow-window); overflow: hidden;
+}
+.window__bar {
+  height: 40px; background: var(--surface-2);
+  border-bottom: 1px solid var(--stroke);
+  display: flex; align-items: center; padding: 0 14px; gap: 8px;
+}
+.window__bar .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+.window__bar .title { font-size: 16px; color: var(--ink-300); }
+
+/* ---- badge (cover only, never icon/social) ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-300); background: var(--surface-2);
+  border: 1px solid var(--stroke); border-radius: 999px;
+  box-shadow: var(--shadow-pill);
+}
+
+/* ---- screenshot callout ---- */
+.callout {
+  font-weight: 700; color: #fff; background: var(--accent);
+  border-radius: 999px; box-shadow: var(--shadow-pill);
+}
+.callout__line { background: var(--accent); transform-origin: left; }
+.highlight-box { border: 3px solid var(--accent); border-radius: 8px;
+  box-shadow: 0 0 0 6px var(--accent-glow); }

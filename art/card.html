@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{ --accent:#FF3E8A; --accent-soft:#FF79B0; --accent-deep:#C42463;
+         --accent-glow:rgba(255,62,138,.30); }
+  .card{ width:420px; height:280px; padding:22px; }
+  .wm-block{ position:absolute; left:22px; top:22px; z-index:3; }
+  .kick{ font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+  .wordmark{ font-size:44px; margin-top:2px; line-height:.95; }
+  .subtitle{ font-size:12px; color:var(--ink-300); margin-top:5px; }
+  /* one tilted Hierarchy strip with content preview icons — the differentiator */
+  .card-window{ position:absolute; right:12px; bottom:14px; width:262px; transform:rotate(-3deg); z-index:2; }
+  .hier{ background:#2f2f2f; font:12px "Segoe UI",system-ui,sans-serif; color:#cdcdcd; }
+  .hier .row{ display:flex; align-items:center; height:28px; padding:0 10px; position:relative; }
+  .hier .row.sel{ background:linear-gradient(90deg,var(--accent-deep),rgba(196,36,99,.12)); box-shadow:inset 2px 0 0 var(--accent); }
+  .hier .row.sel .nm{ color:#fff; font-weight:700; }
+  .hier .ic{ width:16px; height:16px; margin-right:8px; flex:none; }
+  .hier .nm{ white-space:nowrap; }
+  .hier .tg{ color:#8f8f8f; font-size:10px; margin-left:auto; }
+</style></head>
+<body>
+<div class="canvas card">
+  <div class="bg-motif"></div>
+  <div class="bg-rim"></div>
+  <div class="wm-block">
+    <div class="kick">Unity Editor Tool</div>
+    <div class="wordmark">Scene<span class="accent">Peek</span></div>
+    <div class="subtitle">Preview icons &amp; in-scene inspect</div>
+  </div>
+  <div class="window card-window">
+    <div class="window__bar" style="height:22px;"><span class="dot" style="width:6px;height:6px;"></span><span class="title" style="font-size:10px;">Hierarchy</span></div>
+    <div class="hier">
+      <div class="row sel">
+        <svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3" fill="#f0c39a"/><rect x="4" y="7" width="8" height="6" rx="2" fill="#3d7fd0"/><rect x="6" y="13" width="1.6" height="3" fill="#2b2b2b"/><rect x="8.4" y="13" width="1.6" height="3" fill="#2b2b2b"/></svg>
+        <span class="nm">Player</span><span class="tg">Sprite</span></div>
+      <div class="row">
+        <svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#f2c14e" stroke="#b8860b"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#b8860b"/></svg>
+        <span class="nm">Coin</span><span class="tg">Sprite</span></div>
+      <div class="row">
+        <svg class="ic" viewBox="0 0 16 16"><rect x="7" y="9" width="2" height="5" fill="#7a5230"/><ellipse cx="8" cy="6" rx="6" ry="5" fill="#3f8f4e"/></svg>
+        <span class="nm">Tree_01</span><span class="tg">Prefab</span></div>
+      <div class="row">
+        <svg class="ic" viewBox="0 0 16 16"><path d="M8 2 L14 5 L8 8 L2 5 Z" fill="#c7c7c7"/><path d="M2 5 L8 8 L8 14 L2 11 Z" fill="#8f8f8f"/><path d="M14 5 L8 8 L8 14 L14 11 Z" fill="#a9a9a9"/></svg>
+        <span class="nm">Barrel</span><span class="tg">Mesh</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

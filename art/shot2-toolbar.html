@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{ --accent:#FF3E8A; --accent-soft:#FF79B0; --accent-deep:#C42463;
+         --accent-glow:rgba(255,62,138,.30); }
+  .shot{ width:2400px; height:1600px; padding:150px; }
+  .txt{ position:absolute; left:150px; top:120px; right:150px; z-index:3; text-align:center; }
+  .kicker{ font-size:40px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .headline{ font-size:110px; font-weight:800; line-height:1.04; color:var(--ink-100); margin-top:16px; }
+  .subtext{ font-size:42px; font-weight:500; color:var(--ink-300); margin-top:22px; }
+  .shot-frame{ position:absolute; left:210px; right:210px; bottom:150px; z-index:2; }
+  .shot-frame img{ width:100%; display:block; border-radius:16px; border:1px solid var(--stroke); box-shadow:var(--shadow-window); }
+</style></head>
+<body>
+<div class="canvas shot">
+  <div class="bg-motif"></div><div class="bg-rim"></div>
+  <div class="txt">
+    <div class="kicker">Context Toolbar</div>
+    <div class="headline">Inspect &amp; edit without<br>the Inspector</div>
+    <div class="subtext">A Scene-view overlay edits the selection in place — fully undoable.</div>
+  </div>
+  <div class="shot-frame"><img src="../store/img/toolbar.png" alt=""></div>
+</div>
+</body></html>

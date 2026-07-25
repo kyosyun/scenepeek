@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* ScenePeek brand — magenta/pink accent (distinct from the amber SaveScope and
+     the teal SO DataGrid / LocaGrid family; not stock coral/violet/cyan). */
+  :root{ --accent:#FF3E8A; --accent-soft:#FF79B0; --accent-deep:#C42463;
+         --accent-glow:rgba(255,62,138,.30); }
+  /* Full-bleed square, NO baked corner radius (store masks it). */
+  .icon{ width:160px; height:160px;
+         background:radial-gradient(72% 72% at 50% 42%, var(--surface-1), var(--bg)); }
+  .glyph{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2; }
+  /* One metaphor: an eye (peek) whose pupil is a content preview thumbnail. */
+  .eye{ position:relative; width:122px; height:74px; border:9px solid var(--accent);
+        border-radius:50%; background:#12161d; display:flex; align-items:center; justify-content:center;
+        box-shadow:0 0 0 3px rgba(255,62,138,.18), 0 10px 24px rgba(0,0,0,.5); }
+  .iris{ width:52px; height:52px; border-radius:50%;
+         background:radial-gradient(60% 60% at 40% 35%, var(--accent-soft), var(--accent-deep));
+         display:flex; align-items:center; justify-content:center; }
+  /* pupil = a tiny "content" thumbnail (an object), not a plain dot */
+  .thumb{ width:26px; height:26px; border-radius:6px; background:#12161d;
+          display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .catch{ position:absolute; top:20px; left:44px; width:12px; height:12px;
+          border-radius:50%; background:#fff; opacity:.85; }
+</style></head>
+<body>
+<div class="canvas icon">
+  <div class="bg-motif"></div>
+  <div class="glyph">
+    <div class="eye">
+      <div class="iris">
+        <div class="thumb">
+          <svg width="22" height="22" viewBox="0 0 16 16"><path d="M8 2 L14 5 L8 8 L2 5 Z" fill="#ff9ec6"/><path d="M2 5 L8 8 L8 14 L2 11 Z" fill="#c42463"/><path d="M14 5 L8 8 L8 14 L14 11 Z" fill="#ff3e8a"/></svg>
+        </div>
+      </div>
+      <div class="catch"></div>
+    </div>
+  </div>
+</div>
+</body></html>

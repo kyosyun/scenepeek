@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+  html,body{margin:0;padding:0;}
+  body{width:1240px;height:620px;background:#282828;overflow:hidden;
+       font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;color:#c8c8c8;}
+  .scene{position:absolute;inset:0;overflow:hidden;
+         background:linear-gradient(#46586b 0%,#5c6f82 46%,#586170 46%,#3d434e 100%);}
+  .scene .grid{position:absolute;left:0;right:0;bottom:0;height:54%;
+       background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 48px),
+                        repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 32px);}
+  .scenebar{position:absolute;top:0;left:0;right:0;height:24px;background:rgba(44,44,44,.92);border-bottom:1px solid #202020;
+            display:flex;align-items:center;padding:0 8px;gap:10px;color:#c4c4c4;font-size:11px;}
+  .dim{position:absolute;inset:0;background:rgba(20,22,26,.42);}
+  .ghost{position:absolute;left:150px;top:250px;text-align:center;opacity:.5;}
+  .crosshair{position:absolute;left:196px;top:322px;width:16px;height:16px;}
+  .crosshair:before,.crosshair:after{content:"";position:absolute;background:#ff8f1f;}
+  .crosshair:before{left:7px;top:0;width:2px;height:16px;} .crosshair:after{top:7px;left:0;height:2px;width:16px;}
+  /* Finder popup (ShowPopup: borderless, thin light border) */
+  .finder{position:absolute;left:410px;top:150px;width:420px;background:#383838;border:1px solid #5a5a5a;
+          box-shadow:0 16px 40px rgba(0,0,0,.55);overflow:hidden;}
+  .sfield{margin:8px;background:#2a2a2a;border:1px solid #1d1d1d;border-radius:11px;height:22px;display:flex;align-items:center;
+          padding:0 12px;color:#e8e8e8;font-size:12px;}
+  .sfield .mag{color:#8a8a8a;margin-right:8px;}
+  .sfield .cur{width:1px;height:13px;background:#e8e8e8;margin-left:1px;}
+  .list{padding:0 4px 2px;}
+  .item{display:flex;align-items:center;height:22px;padding:0 8px;color:#d2d2d2;border-radius:2px;}
+  .item.sel{background:#5f5f5f;color:#ffffff;}
+  .kind{width:60px;color:#8ab6e6;font-size:11.5px;}
+  .item.sel .kind{color:#cfe4ff;}
+  .nm{flex:1;}
+  .hint{color:#8f8f8f;font-size:11px;padding:6px 12px 9px;}
+  .cap{position:absolute;left:410px;top:470px;width:420px;background:rgba(30,30,30,.82);border:1px solid #2a2a2a;
+       border-radius:6px;padding:9px 12px;color:#c6c6c6;font-size:11.5px;line-height:1.5;box-sizing:border-box;}
+  .cap b{color:#67e8c3;}
+</style></head>
+<body>
+  <div class="scene">
+    <div class="grid"></div>
+    <div class="scenebar"><span>◈ Scene</span><span style="color:#8a8a8a;">Shaded ▾</span><span style="color:#8a8a8a;">2D</span><span style="margin-left:auto;color:#8a8a8a;">Gizmos ▾</span></div>
+    <div class="ghost">
+      <svg width="80" height="80" viewBox="0 0 16 16"><rect x="7" y="9" width="2" height="5" fill="#7a5230"/><ellipse cx="8" cy="6" rx="6" ry="5" fill="#3f8f4e"/></svg>
+    </div>
+    <div class="dim"></div>
+    <div class="crosshair"></div>
+
+    <!-- Ctrl+F Fuzzy Finder -->
+    <div class="finder">
+      <div class="sfield"><span class="mag">🔍</span>cap<span class="cur"></span></div>
+      <div class="list">
+        <div class="item sel"><span class="kind">[Prim]</span><span class="nm">Capsule</span></div>
+        <div class="item"><span class="kind">[Comp]</span><span class="nm">CapsuleCollider</span></div>
+        <div class="item"><span class="kind">[Comp]</span><span class="nm">CapsuleCollider2D</span></div>
+        <div class="item"><span class="kind">[Prefab]</span><span class="nm">Campfire</span></div>
+        <div class="item"><span class="kind">[Prefab]</span><span class="nm">Catapult</span></div>
+        <div class="item"><span class="kind">[Prefab]</span><span class="nm">Cap_Badge</span></div>
+      </div>
+      <div class="hint">Enter: create&nbsp;&nbsp;·&nbsp;&nbsp;↑/↓: move&nbsp;&nbsp;·&nbsp;&nbsp;Esc: close</div>
+    </div>
+
+    <div class="cap"><b>Ctrl+F</b>, type, Enter — the primitive, prefab or component drops into the scene. <b>Ctrl+Shift+Click</b> creates one exactly where you click. No Hierarchy round-trip.</div>
+  </div>
+</body></html>

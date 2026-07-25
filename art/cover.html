@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root{ --accent:#FF3E8A; --accent-soft:#FF79B0; --accent-deep:#C42463;
+         --accent-glow:rgba(255,62,138,.30); }
+  .cover{ width:1950px; height:1300px; padding:130px; }
+
+  .wm-block{ position:absolute; left:130px; top:120px; right:130px; z-index:3; }
+  .glyph-row{ display:flex; align-items:center; gap:22px; margin-bottom:14px; }
+  .kick{ font-size:34px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); }
+  .wordmark{ font-size:220px; }   /* "ScenePeek" ~9 chars → fills safe width */
+
+  .hero-window{ position:absolute; right:95px; bottom:150px; width:1040px; transform:rotate(-2deg); z-index:2; }
+  .peek-window{ position:absolute; right:770px; bottom:470px; width:470px;
+                transform:rotate(5deg) scale(.92); opacity:.55; filter:brightness(.8) saturate(.95); z-index:1; }
+
+  .tag-block{ position:absolute; left:130px; bottom:150px; width:720px; z-index:3; }
+  .tag-rule{ width:120px; height:5px; background:var(--accent); border-radius:3px; margin-bottom:22px; }
+  .tagline{ font-size:66px; }
+
+  .badge{ position:absolute; right:130px; top:150px; z-index:3; font-size:22px; padding:12px 24px; }
+
+  /* mini dark Hierarchy with content preview icons — pillar #1 */
+  .hier{ background:#2f2f2f; font:23px "Segoe UI",system-ui,sans-serif; color:#cdcdcd; }
+  .hier .row{ display:flex; align-items:center; height:52px; padding:0 20px; position:relative; }
+  .hier .row.sel{ background:linear-gradient(90deg,var(--accent-deep),rgba(196,36,99,.15)); box-shadow:inset 3px 0 0 var(--accent); }
+  .hier .row.sel .nm{ color:#fff; font-weight:700; }
+  .hier .aw{ width:22px; color:#9a9a9a; font-size:16px; }
+  .hier .ic{ width:30px; height:30px; margin-right:12px; flex:none; }
+  .hier .nm{ white-space:nowrap; }
+  .hier .tg{ color:#8f8f8f; font-size:18px; margin-left:12px; }
+  .hier .tgl{ position:absolute; right:20px; width:22px; height:22px; border:2px solid #6a6a6a;
+              background:#3d3d3d; border-radius:3px; display:flex; align-items:center; justify-content:center;
+              color:#ff9ec6; font-size:16px; font-weight:700; }
+  .i1{ padding-left:28px; } .i2{ padding-left:52px; }
+
+  /* overlay window body — pillar #2 */
+  .ov{ padding:16px 20px; }
+  .ov .t{ font-weight:700; color:#fff; font-size:26px; margin-bottom:12px; }
+  .ov .act{ display:inline-block; background:var(--accent-deep); border:1px solid var(--accent);
+            border-radius:5px; color:#ffe3ef; padding:5px 18px; font-size:20px; margin-bottom:14px; }
+  .ov .fr{ display:flex; align-items:center; height:34px; }
+  .ov .fl{ width:110px; color:#c2c2c2; font-size:20px; }
+  .ov .ax{ display:flex; gap:8px; flex:1; }
+  .ov .a{ flex:1; background:#242424; border:1px solid #1c1c1c; border-radius:4px; height:30px;
+          display:flex; align-items:center; padding:0 8px; font-size:18px; color:#e2e2e2; gap:6px; }
+  .ov .a.f{ border:2px solid var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+  .ov .a .k{ color:#9a9a9a; }
+</style></head>
+
+<body>
+<div class="canvas cover">
+  <div class="bg-motif"></div>
+  <div class="bg-rim"></div>
+  <div class="bg-grid"></div>
+
+  <div class="badge">Unity 2022.3 · Unity 6</div>
+
+  <div class="wm-block">
+    <div class="glyph-row"><div class="kick">Unity Editor Tool</div></div>
+    <div class="wordmark">Scene<span class="accent">Peek</span></div>
+  </div>
+
+  <!-- back window: the ScenePeek Inspector overlay (in-scene inspect) -->
+  <div class="window peek-window">
+    <div class="window__bar"><span class="dot"></span><span class="title">ScenePeek Inspector</span></div>
+    <div class="ov">
+      <div class="t">Player</div>
+      <div class="act">✓ Active</div>
+      <div class="fr"><span class="fl">Position</span><span class="ax">
+        <span class="a f"><span class="k">X</span>12.5</span><span class="a"><span class="k">Y</span>0</span><span class="a"><span class="k">Z</span>-8.25</span></span></div>
+    </div>
+  </div>
+
+  <!-- hero window: content preview icons in the Hierarchy -->
+  <div class="window hero-window">
+    <div class="window__bar"><span class="dot"></span><span class="title">Hierarchy</span></div>
+    <div class="hier">
+      <div class="row"><span class="aw">▼</span>
+        <svg class="ic" viewBox="0 0 16 16"><rect x="1" y="9" width="14" height="5" rx="1" fill="#7d8a5c"/><rect x="1" y="9" width="14" height="2" fill="#93a06d"/></svg>
+        <span class="nm">Ground</span><span class="tg">Mesh</span><span class="tgl">✓</span></div>
+      <div class="row sel"><span class="aw"></span>
+        <svg class="ic i1" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3" fill="#f0c39a"/><rect x="4" y="7" width="8" height="6" rx="2" fill="#3d7fd0"/><rect x="6" y="13" width="1.6" height="3" fill="#2b2b2b"/><rect x="8.4" y="13" width="1.6" height="3" fill="#2b2b2b"/></svg>
+        <span class="nm">Player</span><span class="tg" style="color:#ffc6df;">Sprite</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="aw"></span>
+        <svg class="ic i1" viewBox="0 0 16 16"><path d="M2 13 Q2 5 8 5 Q14 5 14 13 Z" fill="#5bbf5b"/><circle cx="6" cy="10" r="1.1" fill="#123"/><circle cx="10" cy="10" r="1.1" fill="#123"/></svg>
+        <span class="nm">Slime</span><span class="tg">Sprite</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="aw"></span>
+        <svg class="ic i1" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#f2c14e" stroke="#b8860b"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#b8860b"/></svg>
+        <span class="nm">Coin</span><span class="tg">Sprite</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="aw"></span>
+        <svg class="ic i1" viewBox="0 0 16 16"><rect x="7" y="9" width="2" height="5" fill="#7a5230"/><ellipse cx="8" cy="6" rx="6" ry="5" fill="#3f8f4e"/></svg>
+        <span class="nm">Tree_01</span><span class="tg">Prefab</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="aw"></span>
+        <svg class="ic i1" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="10" fill="#a9814f"/><rect x="2" y="4" width="12" height="10" fill="none" stroke="#6d4c26"/><path d="M2 4 L14 14 M14 4 L2 14" stroke="#6d4c26" stroke-width="1"/></svg>
+        <span class="nm">Crate</span><span class="tg">Prefab</span><span class="tgl">✓</span></div>
+    </div>
+  </div>
+
+  <div class="tag-block">
+    <div class="tag-rule"></div>
+    <div class="tagline">See it. Inspect it.<br>In&nbsp;place.</div>
+  </div>
+</div>
+</body></html>

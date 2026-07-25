@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScenePeek — Preview Icons & In-Scene Inspect for Unity</title>
+<meta name="description" content="Content preview icons right in the Unity Hierarchy, plus a Scene-view toolbar to inspect and edit the selection without opening the Inspector. Quick create and batch replace included. Editor-only, no reflection.">
+<style>
+  :root {
+    --bg: #0f1115; --panel: #181b21; --border: #2a2f3a;
+    --text: #e8eaf0; --muted: #9aa3b2; --accent: #4ea1ff; --accent2: #67e8c3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 40px; text-align: center; }
+  .logo { font-size: 15px; letter-spacing: 3px; color: var(--accent2); text-transform: uppercase; }
+  h1 { font-size: 42px; margin: 12px 0 8px; }
+  .tagline { font-size: 19px; color: var(--muted); max-width: 700px; margin: 0 auto; }
+  .cta { display: inline-block; margin-top: 28px; background: var(--accent); color: #06121f;
+         padding: 12px 28px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+  .cta.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); margin-left: 12px; }
+  .shot { display: block; width: 100%; border: 1px solid var(--border); border-radius: 10px; margin: 32px 0; }
+  section { padding: 28px 0; }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  .lead { color: var(--muted); margin-bottom: 20px; max-width: 720px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; color: var(--accent2); }
+  .card p { font-size: 14.5px; color: var(--muted); }
+  .pill { display:inline-block; font-size:12px; letter-spacing:1px; text-transform:uppercase;
+          color:var(--accent2); border:1px solid var(--border); border-radius:20px; padding:3px 12px; margin-bottom:14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  td, th { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+  th { background: var(--panel); }
+  footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 32px 0; font-size: 14px; color: var(--muted); text-align: center; }
+  a { color: var(--accent); }
+  code { background: var(--panel); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo">ScenePeek</div>
+  <h1>See what your objects are. Act on them in place.</h1>
+  <p class="tagline">Content preview icons right in the Hierarchy, and a Scene-view toolbar that inspects and edits the current selection — without ever opening the Inspector. The well-loved <em>Peek</em> workflow, rebuilt for modern Unity on public API only.</p>
+  <a class="cta" href="#">Get it on the Asset Store</a><!-- TODO: store URL after approval -->
+  <a class="cta secondary" href="#docs">Documentation</a>
+</header>
+
+<div class="wrap">
+  <img class="shot" src="store/img/preview.png" alt="Unity Hierarchy where each row shows a content preview icon — sprite artwork, mesh shapes and prefab thumbnails — instead of a generic GameObject icon, with an inline activate toggle on each row">
+
+  <!-- PILLAR 1 -->
+  <section id="previews">
+    <span class="pill">Headline feature</span>
+    <h2>Content preview icons in the Hierarchy</h2>
+    <p class="lead">Every row shows what the object actually is, not a generic cube. Scan a busy scene by sight instead of by reading names.</p>
+    <div class="grid">
+      <div class="card"><h3>Sprites, exactly</h3><p>The real artwork, extracted straight from the source texture — crisp, synchronous and atlas-correct. A GPU blit handles non-readable textures.</p></div>
+      <div class="card"><h3>Meshes &amp; prefabs</h3><p>A rendered thumbnail of the actual shape, via Unity's asset-preview system on the underlying asset.</p></div>
+      <div class="card"><h3>Where you actually look</h3><p>Unity's own preview grids live inside the Search window. ScenePeek puts previews in the Hierarchy and Project — where you scan for objects. Tune size 12–32px in Preferences.</p></div>
+    </div>
+  </section>
+
+  <!-- PILLAR 2 -->
+  <section id="toolbar">
+    <span class="pill">Headline feature</span>
+    <h2>Inspect &amp; edit in the Scene view — no Inspector</h2>
+    <p class="lead">Stop bouncing between the Hierarchy, the Scene and a docked Inspector for one small change.</p>
+    <img class="shot" src="store/img/toolbar.png" alt="Scene view with a docked ScenePeek Inspector overlay showing the selected GameObject's editable, undoable fields — an Active toggle and Transform position, rotation and scale — without the main Inspector open">
+    <div class="grid">
+      <div class="card"><h3>A Scene-view overlay</h3><p>The dockable "ScenePeek Inspector" shows the current selection — GameObject, Component or Material — with a compact set of editable fields.</p></div>
+      <div class="card"><h3>Inspector-equivalent &amp; undoable</h3><p>Every edit writes exactly what the Inspector would, with full Undo. No fragile reflection — public Editor API only.</p></div>
+      <div class="card"><h3>Inline active toggle</h3><p>Every Hierarchy row gets an activate/deactivate toggle, so you flip objects on and off without leaving the list.</p></div>
+    </div>
+  </section>
+
+  <!-- SUPPORTING -->
+  <section id="extras">
+    <h2>Also included</h2>
+    <p class="lead">Two more Inspector-free helpers, along for the ride.</p>
+    <img class="shot" src="store/img/finder.png" alt="A ScenePeek Finder pop-up over the Scene view: a search field with the query 'cap', a ranked list of primitives, prefabs and components, and a hint line reading Enter: create, arrows: move, Esc: close">
+    <div class="grid">
+      <div class="card"><h3>Fuzzy Finder</h3><p>Press <code>Ctrl+F</code>, type a few characters, and drop a primitive, prefab or component into the scene. <code>Ctrl+Shift+Click</code> creates a GameObject exactly where you click — keyboard-first, no extra windows.</p></div>
+      <div class="card"><h3>Batch Replacer</h3><p>Swap any number of selected scene objects for a prefab or primitive in one undoable step. Parent, order, transform, active state, layer, tag and name are all preserved — handy for reskinning greybox scenes.</p></div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <h2>Safe &amp; lightweight</h2>
+    <div class="grid">
+      <div class="card"><h3>Editor-only</h3><p>Zero runtime code, no dependencies, nothing in your build or your Assets folder.</p></div>
+      <div class="card"><h3>No reflection</h3><p>Built on public Editor API only — no reflection, no vendored code — so it stays stable across Unity upgrades.</p></div>
+      <div class="card"><h3>Unity 2022.3 LTS &amp; Unity 6</h3><p>Automated EditMode tests pass on both, with zero compiler warnings.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sits alongside your organiser</h2>
+    <p class="lead">Hierarchy tools like vHierarchy or Hierarchy Designer colour and tidy your Hierarchy. ScenePeek is the other axis: it lets you <strong>see and act on</strong> what's in it. Use both.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">ScenePeek · Editor-only Unity tool · Long-term support and backward compatibility committed.<br>
+  Portions of the source were written with the aid of AI coding tools. Contains no third-party code.</div>
+</footer>
+</body>
+</html>

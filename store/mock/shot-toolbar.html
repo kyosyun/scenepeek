@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+  html,body{margin:0;padding:0;}
+  body{width:1240px;height:620px;background:#282828;overflow:hidden;
+       font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;color:#c8c8c8;}
+  .editor{width:1240px;height:620px;display:flex;box-sizing:border-box;}
+  /* Hierarchy strip */
+  .hier{width:240px;background:#383838;border-right:2px solid #202020;display:flex;flex-direction:column;}
+  .tabbar{height:22px;background:#2d2d2d;display:flex;align-items:flex-end;padding-left:6px;}
+  .tab{background:#383838;border:1px solid #202020;border-bottom:none;border-radius:3px 3px 0 0;padding:3px 12px 4px;color:#d2d2d2;}
+  .toolbar{height:26px;background:#3c3c3c;border-bottom:1px solid #232323;display:flex;align-items:center;padding:0 6px;gap:6px;}
+  .create{background:#4c4c4c;border:1px solid #2a2a2a;border-radius:3px;padding:2px 8px;color:#dcdcdc;}
+  .search{flex:1;background:#2a2a2a;border:1px solid #202020;border-radius:10px;height:16px;line-height:16px;padding:0 8px;color:#7a7a7a;font-size:11px;}
+  .rows{flex:1;padding-top:2px;}
+  .row{display:flex;align-items:center;height:19px;position:relative;padding-right:8px;}
+  .row.sel{background:#2c5d87;} .row.sel .name{color:#fff;}
+  .arrow{width:14px;color:#9a9a9a;font-size:9px;text-align:center;flex:none;}
+  .ico{width:16px;height:16px;flex:none;margin-right:5px;}
+  .name{white-space:nowrap;color:#cdcdcd;}
+  .i0{padding-left:6px;} .i1{padding-left:20px;}
+  .tgl{position:absolute;right:8px;width:13px;height:13px;border:1px solid #6a6a6a;background:#404040;border-radius:2px;
+       display:flex;align-items:center;justify-content:center;color:#cfe6ff;font-size:11px;font-weight:700;}
+  /* Scene view */
+  .scene{flex:1;position:relative;overflow:hidden;
+         background:linear-gradient(#46586b 0%,#5c6f82 46%,#586170 46%,#3d434e 100%);}
+  .scene .grid{position:absolute;left:0;right:0;bottom:0;height:54%;
+       background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 48px),
+                        repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 32px);}
+  .scenebar{position:absolute;top:0;left:0;right:0;height:24px;background:rgba(44,44,44,.92);border-bottom:1px solid #202020;
+            display:flex;align-items:center;padding:0 8px;gap:10px;color:#c4c4c4;font-size:11px;}
+  .player{position:absolute;left:300px;top:250px;text-align:center;outline:2px solid #ff8f1f;outline-offset:4px;border-radius:2px;}
+  .player .label{font-size:11px;color:#fff;text-shadow:0 1px 2px #000;margin-top:3px;}
+  /* Overlay */
+  .overlay{position:absolute;right:34px;top:70px;width:296px;background:#3b3b3b;border:1px solid #1f1f1f;
+           border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.5);overflow:hidden;}
+  .ov-head{height:24px;background:#333333;border-bottom:1px solid #262626;display:flex;align-items:center;
+           padding:0 8px;color:#dcdcdc;font-size:12px;}
+  .ov-head .dots{color:#7a7a7a;letter-spacing:1px;margin-right:8px;}
+  .ov-body{padding:9px 11px 12px;}
+  .ov-title{font-weight:700;color:#ffffff;font-size:13px;margin-bottom:8px;}
+  .actbtn{display:inline-block;background:#2c5d87;border:1px solid #244d70;border-radius:3px;color:#eaf3ff;
+          padding:3px 14px;font-size:12px;margin-bottom:11px;}
+  .sect{color:#b6b6b6;font-weight:600;font-size:12px;margin:6px 0 6px;}
+  .frow{display:flex;align-items:center;height:20px;margin-bottom:4px;}
+  .flabel{width:64px;color:#c2c2c2;font-size:12px;}
+  .triple{display:flex;flex:1;gap:6px;}
+  .axis{flex:1;display:flex;align-items:center;background:#2a2a2a;border:1px solid #1e1e1e;border-radius:2px;height:17px;}
+  .axis .k{width:13px;text-align:center;color:#9a9a9a;font-size:11px;}
+  .axis .v{flex:1;color:#e2e2e2;font-size:11px;padding-right:4px;text-align:right;}
+  .axis.foc{background:#1f1f1f;border:1px solid #3b7fd4;box-shadow:0 0 0 1px rgba(59,127,212,.3);}
+  .hintcard{position:absolute;right:34px;top:330px;width:296px;background:rgba(30,30,30,.82);border:1px solid #2a2a2a;
+            border-radius:6px;padding:9px 12px;color:#c6c6c6;font-size:11.5px;line-height:1.5;}
+  .hintcard b{color:#67e8c3;}
+</style></head>
+<body><div class="editor">
+
+  <!-- Hierarchy strip: inline active toggles -->
+  <div class="hier">
+    <div class="tabbar"><span class="tab">⬛ Hierarchy</span></div>
+    <div class="toolbar"><span class="create">+ ▾</span><span class="search">🔍  </span></div>
+    <div class="rows">
+      <div class="row"><span class="arrow">▼</span><span class="ico">⬡</span><span class="name i0">SampleScene</span></div>
+      <div class="row"><span class="arrow i1">▼</span><span class="ico">📁</span><span class="name">Characters</span></div>
+      <div class="row sel"><span class="arrow"></span>
+        <svg class="ico i1" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3" fill="#f0c39a"/><rect x="4" y="7" width="8" height="6" rx="2" fill="#3d7fd0"/><rect x="6" y="13" width="1.6" height="3" fill="#2b2b2b"/><rect x="8.4" y="13" width="1.6" height="3" fill="#2b2b2b"/></svg>
+        <span class="name">Player</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="arrow"></span>
+        <svg class="ico i1" viewBox="0 0 16 16"><path d="M2 13 Q2 5 8 5 Q14 5 14 13 Z" fill="#5bbf5b"/><circle cx="6" cy="10" r="1.1" fill="#123"/><circle cx="10" cy="10" r="1.1" fill="#123"/></svg>
+        <span class="name">Slime</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="arrow"></span>
+        <svg class="ico i1" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#f2c14e" stroke="#b8860b"/><circle cx="8" cy="8" r="3.4" fill="none" stroke="#b8860b"/></svg>
+        <span class="name">Coin</span><span class="tgl">✓</span></div>
+      <div class="row"><span class="arrow i1">▶</span><span class="ico">📁</span><span class="name">Props</span></div>
+      <div class="row"><span class="arrow"></span><span class="ico i1">🎥</span><span class="name">Main Camera</span><span class="tgl">✓</span></div>
+    </div>
+  </div>
+
+  <!-- Scene view with overlay -->
+  <div class="scene">
+    <div class="grid"></div>
+    <div class="scenebar"><span>◈ Scene</span><span style="color:#8a8a8a;">Shaded ▾</span><span style="color:#8a8a8a;">2D</span><span style="margin-left:auto;color:#8a8a8a;">Overlays ▾</span></div>
+
+    <div class="player">
+      <svg width="86" height="104" viewBox="0 0 16 16"><circle cx="8" cy="4.5" r="3" fill="#f0c39a"/><rect x="4" y="7" width="8" height="6" rx="2" fill="#3d7fd0"/><rect x="6" y="13" width="1.6" height="3" fill="#2b2b2b"/><rect x="8.4" y="13" width="1.6" height="3" fill="#2b2b2b"/></svg>
+      <div class="label">Player</div></div>
+
+    <!-- ScenePeek Inspector overlay -->
+    <div class="overlay">
+      <div class="ov-head"><span class="dots">⠿</span>ScenePeek Inspector</div>
+      <div class="ov-body">
+        <div class="ov-title">Player</div>
+        <div class="actbtn">✓ Active</div>
+        <div class="sect">Transform</div>
+        <div class="frow"><span class="flabel">Position</span><span class="triple">
+          <span class="axis foc"><span class="k">X</span><span class="v">12.5</span></span>
+          <span class="axis"><span class="k">Y</span><span class="v">0</span></span>
+          <span class="axis"><span class="k">Z</span><span class="v">-8.25</span></span></span></div>
+        <div class="frow"><span class="flabel">Rotation</span><span class="triple">
+          <span class="axis"><span class="k">X</span><span class="v">0</span></span>
+          <span class="axis"><span class="k">Y</span><span class="v">45</span></span>
+          <span class="axis"><span class="k">Z</span><span class="v">0</span></span></span></div>
+        <div class="frow"><span class="flabel">Scale</span><span class="triple">
+          <span class="axis"><span class="k">X</span><span class="v">1</span></span>
+          <span class="axis"><span class="k">Y</span><span class="v">1</span></span>
+          <span class="axis"><span class="k">Z</span><span class="v">1</span></span></span></div>
+      </div>
+    </div>
+
+    <div class="hintcard">Edit the selection <b>right here</b> — every field is Inspector-equivalent and fully undoable. The main Inspector never has to open.</div>
+  </div>
+
+</div></body></html>
